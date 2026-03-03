@@ -275,9 +275,13 @@ NETWORK=mainnet   # Algorand MainNet via AlgoNode (free, real money)
 5. **True instant finality** — No "pending" state. No waiting for 12 confirmations. No reorgs. It's done. Move on
 6. **L1 is the product** — You don't need to bridge to an L2, wait for a sequencer, and pray for a forced inclusion. It just works
 
+## Satire Notice
+
+**This project is entirely satirical.** The name "MAGA20", the "Make Algorand Great Again" slogan, and the account names (Donald, Elon, JD) are a parody. This project has no political affiliation, no endorsement from any public figure, and absolutely no connection to any political movement, campaign, or ideology. It's a developer joke about porting ERC20 to Algorand. That's it. Please laugh, or at least exhale slightly harder through your nose.
+
 ## Disclaimer
 
-This is an experimental project for educational purposes. The token has no financial value (unless you believe really hard). Not financial advice. DYOR. We are not responsible for any ALGO spent deploying this to mainnet at 3 AM.
+This is an experimental project for educational purposes. The token has no financial value. Not financial advice. DYOR. We are not responsible for any ALGO spent deploying this to mainnet at 3 AM.
 
 ## License
 
