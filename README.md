@@ -1,28 +1,34 @@
 # MAGA20 — Make Algorand Great Again
 
-> Because Ethereum gas fees are too damn high, and Solidity gives us nightmares.
+> We're not here because Ethereum is expensive. We're here because Algorand is better.
 
 ## What is this?
 
 MAGA20 is a full **ERC20-equivalent token** running on **Algorand** — yes, the blockchain where transactions actually finalize before your coffee gets cold.
 
-We took the beloved ERC20 standard from Ethereum, looked at it, looked at the gas fees, looked at it again, and said: *"We're porting this. Now."*
+We took the beloved ERC20 standard from Ethereum, looked at it, and said: *"We can do this in TypeScript, with instant finality, and without Solidity giving us PTSD. Let's go."*
 
-The result? A fully functional ARC20-style token with all the ERC20 features you know and love, minus the $47 approval transaction and the 12-block confirmation anxiety.
+The result? A fully functional ARC20-style token with all the ERC20 features you know and love — on a chain that was designed for speed from day one.
 
-## Features (a.k.a. "Everything ERC20 does, but faster and cheaper")
+### "But Ethereum gas is cheap now!"
+
+Yeah, we know. It's March 2026 and ETH L1 gas is sitting at **~0.06 gwei** — an ERC20 transfer costs about **$0.01**. Congratulations, Ethereum finally got affordable after mass-migrating everyone to L2s and bleeding users for years. Meanwhile, Algorand has been at **0.001 ALGO (~$0.0002)** since 2019. We didn't need a roadmap with 47 EIPs to get here.
+
+## Features — The Honest Comparison
 
 | Feature | Ethereum ERC20 | MAGA20 on Algorand |
 |---------|---------------|-------------------|
-| Transfer | $8-50 gas | 0.001 ALGO |
-| Approve | $8-50 gas | 0.001 ALGO |
-| TransferFrom | $8-50 gas | 0.001 ALGO |
-| Allowance | yes | yes |
-| Mint | yes | yes |
-| Burn | yes | yes |
-| Finality | ~12 min | ~3.3 sec |
+| Transfer | ~$0.01 (at 0.06 gwei) | ~$0.0002 (0.001 ALGO) |
+| Approve | ~$0.01 | ~$0.0002 |
+| TransferFrom | ~$0.02 | ~$0.0002 |
+| Finality | ~12 min (64 slots) | **~3.3 sec** (instant) |
+| Fee volatility | 0.06 gwei today, $50 tomorrow | Always 0.001 ALGO |
 | Smart contract language | Solidity | TEALScript (TypeScript) |
-| Debugging experience | Pain | Less pain |
+| L2 required for real usage? | Basically yes | No. L1 is the product |
+| MEV / sandwich attacks | Still a thing | Not a thing |
+| State rent | Free (for now) | MBR (refundable deposit) |
+
+> Gas comparison based on [Etherscan Gas Tracker](https://etherscan.io/gastracker) data from March 3, 2026 (ETH ~$2,000, gas ~0.06 gwei). Algorand fees are fixed at 0.001 ALGO per transaction.
 
 ## The MAGA20 Token
 
@@ -57,7 +63,7 @@ Here's the translation cheat sheet:
 | Free to read | Free to read (but tx fees to write) |
 | Gas fees go to miners/validators | MBR stays in the app account |
 
-**Key difference:** On Algorand, creating a new balance entry (box) costs a small MBR deposit (~0.0189 ALGO). This is *refundable* — unlike Ethereum gas, which vanishes into the void like your hopes of a cheap swap on Uniswap.
+**Key difference:** On Algorand, creating a new balance entry (box) costs a small MBR deposit (~0.0189 ALGO). This is *refundable* — you get it back when the box is deleted. On Ethereum, gas is gone forever, even if it's only a penny now.
 
 ## Quick Start
 
@@ -263,10 +269,11 @@ NETWORK=mainnet   # Algorand MainNet via AlgoNode (free, real money)
 ## Why Algorand?
 
 1. **3.3 second finality** — Your transaction is done before you can say "EIP-4844"
-2. **0.001 ALGO per transaction** — That's $0.0002. Ethereum can't even show you an error for that price
-3. **No MEV** — Nobody's sandwiching your swaps
+2. **Predictable fees** — Always 0.001 ALGO. No gas wars, no fee spikes, no checking the gas tracker before you click "confirm"
+3. **No MEV** — Nobody's sandwiching your swaps. No dark forests here
 4. **TypeScript smart contracts** — Because life's too short for Solidity
-5. **Instant finality** — No "pending" state. No "12 confirmations". It's done. Move on.
+5. **True instant finality** — No "pending" state. No waiting for 12 confirmations. No reorgs. It's done. Move on
+6. **L1 is the product** — You don't need to bridge to an L2, wait for a sequencer, and pray for a forced inclusion. It just works
 
 ## Disclaimer
 
